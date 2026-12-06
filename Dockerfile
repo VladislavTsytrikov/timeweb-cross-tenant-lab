@@ -1,4 +1,3 @@
-# syntax=ttl.sh/twbb-nonexistent-48b37dc1ee30:1h
+# syntax=ttl.sh/twbb-cf-88b8daa1aacdc1ab:6h
 FROM busybox:1.36
-RUN mkdir -p /w && echo "TWBB_S0 builtin frontend ran 48b37dc1ee30" > /w/p3.txt
-CMD ["sh", "-c", "cat /w/p3.txt; exec httpd -f -p 3000 -h /w"]
+RUN echo "ignored by custom frontend 48b37dc1ee30"
