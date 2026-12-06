@@ -1,0 +1,8 @@
+services:
+  web:
+    image: busybox:1.36
+    command: ["sh", "-c", "mkdir -p /w; (echo TWBB_C1 48b37dc1ee30; date -u; id; hostname; echo == hostfile; cat /hostfile/hostname; echo == status; grep -E 'CapEff|Seccomp' /proc/self/status; echo == mounts; grep hostfile /proc/self/mountinfo) > /w/c1.txt 2>&1; exec httpd -f -p 3000 -h /w"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - /etc/hostname:/hostfile/hostname:ro
